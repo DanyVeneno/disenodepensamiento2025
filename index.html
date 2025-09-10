@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Design Thinking - Metodología Interactiva :: Yehiibhii Estudio
+    </title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: #0a0a0a;
+        color: #ffffff;
+        overflow-x: hidden;
+        position: relative;
+        scroll-behavior: smooth;
+      }
+
+      .animated-bg {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+        background-size: 400% 400%;
+        animation: gradientShift 15s ease infinite;
+        z-index: -2;
+      }
+
+      @keyframes gradientShift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .mesh-gradient {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: radial-gradient(
+            circle at 20% 20%,
+            rgba(120, 119, 198, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 80% 80%,
+            rgba(255, 119, 198, 0.3) 0%,
+            transparent 50%
+          ),
+          radial-gradient(
+            circle at 40% 60%,
+            rgba(120, 219, 255, 0.2) 0%,
+            transparent 50%
+          );
+        z-index: -1;
+      }
+
+      .glass-morphism {
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 24px;
+        box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37),
+          inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      }
+
+      .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 20px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glass-card:hover {
+        background: rgba(255, 255, 255, 0.1);
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .glass-card:hover .shine {
+        left: 100%;
+      }
+
+      .shine {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.1),
+          transparent
+        );
+        transition: left 0.5s;
+      }
+
+      .gradient-text {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gradient-text-alt {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .gradient-text-blue {
+        background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .slide {
+        min-height: 100vh;
+        opacity: 0;
+        transform: translateX(100px);
+        position: relative;
+        display: flex;
+        align-items: center;
+        padding: 2rem 0;
+        transition: opacity 0.5s ease, transform 0.5s ease;
+      }
+
+      .slide.active {
+        opacity: 1;
+        transform: translateX(0);
+      }
+
+      .floating-orb {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(1px);
+        opacity: 0.7;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-20px) rotate(180deg);
+        }
+      }
+
+      .nav-glass {
+        background: rgba(10, 10, 10, 0.8);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        padding: 12px 32px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      .btn-primary .shine {
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px 24px;
+        border-radius: 50px;
+        color: white;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+      }
+
+      .phase-card {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+        --accent-color: #667eea;
+      }
+
+      .phase-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--accent-color);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+      }
+
+      .phase-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .phase-card:hover {
+        background: rgba(255, 255, 255, 0.08);
+        transform: translateY(-4px);
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      }
+
+      .icon-gradient {
+        background: linear-gradient(135deg, var(--accent-color), #f093fb);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 1rem;
+      }
+
+      .progress-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #f5576c);
+        z-index: 1000;
+        transition: width 0.5s ease;
+      }
+
+      .section-title {
+        font-size: clamp(2rem, 8vw, 4rem);
+        font-weight: 900;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .insight-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+      }
+
+      .insight-card:hover {
+        background: rgba(255, 255, 255, 0.06);
+        transform: translateX(8px);
+      }
+
+      .dot-indicators {
+        position: fixed;
+        right: 30px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        z-index: 40;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.3);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .dot.active {
+        background: white;
+        transform: scale(1.3);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+      }
+
+      @media (max-width: 768px) {
+        .slide {
+          padding: 1rem;
+        }
+
+        .section-title {
+          font-size: 2.5rem;
+        }
+
+        .dot-indicators {
+          right: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="animated-bg"></div>
+    <div class="mesh-gradient"></div>
+
+    <div
+      class="floating-orb"
+      style="
+        width: 100px;
+        height: 100px;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        top: 10%;
+        left: 80%;
+        animation-delay: 0s;
+      "
+    ></div>
+    <div
+      class="floating-orb"
+      style="
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #f093fb, #f5576c);
+        top: 70%;
+        left: 10%;
+        animation-delay: 2s;
+      "
+    ></div>
+    <div
+      class="floating-orb"
+      style="
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+        top: 30%;
+        left: 20%;
+        animation-delay: 4s;
+      "
+    ></div>
+
+    <nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+      <div class="container mx-auto px-6 py-4">
+        <div class="flex justify-between items-center">
+          <div class="flex items-center space-x-4">
+            <div
+              class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center"
+            >
+              <span class="text-white font-bold text-lg">DT</span>
+            </div>
+            <h1 class="text-2xl font-bold gradient-text">Design Thinking</h1>
+          </div>
+          <div class="flex items-center space-x-4">
+            <button id="prevBtn" class="btn-secondary flex items-center gap-2">
+              <i class="fas fa-arrow-left"></i> Anterior
+            </button>
+            <span id="slideIndicator" class="px-4 py-2 text-white font-semibold"
+              >1 / 8</span
+            >
+            <button id="nextBtn" class="btn-primary flex items-center gap-2">
+              Siguiente <i class="fas fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Indicadores de navegación -->
+    <div class="dot-indicators">
+      <div class="dot active" data-slide="0"></div>
+      <div class="dot" data-slide="1"></div>
+      <div class="dot" data-slide="2"></div>
+      <div class="dot" data-slide="3"></div>
+      <div class="dot" data-slide="4"></div>
+      <div class="dot" data-slide="5"></div>
+      <div class="dot" data-slide="6"></div>
+      <div class="dot" data-slide="7"></div>
+    </div>
+
+    <main class="pt-20 relative z-10">
+      <section class="slide active" id="slide1">
+        <div class="container mx-auto px-6">
+          <div class="text-center max-w-6xl mx-auto">
+            <h1
+              class="text-8xl font-black mb-8 gradient-text"
+              style="font-size: clamp(3rem, 12vw, 8rem)"
+            >
+              Design Thinking
+            </h1>
+            <p
+              class="text-2xl mb-12 text-gray-300 max-w-3xl mx-auto leading-relaxed"
+            >
+              La metodología más poderosa para crear soluciones innovadoras
+              centradas en las personas
+            </p>
+
+            <div class="glass-morphism p-8 mb-12">
+              <h2 class="text-4xl font-bold mb-8 gradient-text-alt">
+                6 Fases del Proceso
+              </h2>
+              <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+                <div class="phase-card" style="--accent-color: #667eea">
+                  <span class="icon-gradient text-4xl">🤝</span>
+                  <h3 class="text-xl font-bold text-white mb-2">Empatía</h3>
+                  <p class="text-gray-400 text-sm">
+                    Comprende profundamente a tus usuarios
+                  </p>
+                </div>
+                <div class="phase-card" style="--accent-color: #764ba2">
+                  <span class="icon-gradient text-4xl">🎯</span>
+                  <h3 class="text-xl font-bold text-white mb-2">Definición</h3>
+                  <p class="text-gray-400 text-sm">
+                    Sintetiza y define el problema real
+                  </p>
+                </div>
+                <div class="phase-card" style="--accent-color: #f093fb">
+                  <span class="icon-gradient text-4xl">💡</span>
+                  <h3 class="text-xl font-bold text-white mb-2">Ideación</h3>
+                  <p class="text-gray-400 text-sm">
+                    Genera múltiples soluciones creativas
+                  </p>
+                </div>
+                <div class="phase-card" style="--accent-color: #f5576c">
+                  <span class="icon-gradient text-4xl">🔧</span>
+                  <h3 class="text-xl font-bold text-white mb-2">Prototipado</h3>
+                  <p class="text-gray-400 text-sm">
+                    Construye para pensar y aprender
+                  </p>
+                </div>
+                <div class="phase-card" style="--accent-color: #4facfe">
+                  <span class="icon-gradient text-4xl">🧪</span>
+                  <h3 class="text-xl font-bold text-white mb-2">Testeo</h3>
+                  <p class="text-gray-400 text-sm">
+                    Valida con usuarios reales
+                  </p>
+                </div>
+                <div class="phase-card" style="--accent-color: #00f2fe">
+                  <span class="icon-gradient text-4xl">🚀</span>
+                  <h3 class="text-xl font-bold text-white mb-2">
+                    Implementación
+                  </h3>
+                  <p class="text-gray-400 text-sm">
+                    Lanza tu solución al mundo
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <button id="startBtn" class="btn-primary text-xl px-12 py-4">
+              Comenzar el Journey <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide2">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Contexto Empresarial</h1>
+          <div class="grid lg:grid-cols-2 gap-12 max-w-7xl mx-auto">
+            <div class="glass-card p-8">
+              <div class="shine"></div>
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-purple-600 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">🏢</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-blue">
+                  Información de la Empresa
+                </h2>
+              </div>
+
+              <div class="space-y-6">
+                <div class="insight-card">
+                  <h3 class="text-xl font-semibold text-blue-300 mb-3">
+                    🏷️ Nombre de la Empresa
+                  </h3>
+                  <p class="text-gray-300 text-lg">
+                    VerdeMarket - Supermercados Ecológicos
+                  </p>
+                  <p class="text-gray-500 text-sm mt-2">
+                    Cadena regional especializada en productos orgánicos y
+                    sostenibles
+                  </p>
+                </div>
+
+                <div class="insight-card">
+                  <h3 class="text-xl font-semibold text-purple-300 mb-3">
+                    🏭 Industria
+                  </h3>
+                  <p class="text-gray-300 text-lg">
+                    Retail de alimentos sostenibles
+                  </p>
+                  <p class="text-gray-500 text-sm mt-2">
+                    Venta de productos orgánicos, locales y ecológicos
+                  </p>
+                </div>
+
+                <div class="insight-card">
+                  <h3 class="text-xl font-semibold text-green-300 mb-3">
+                    📈 Historia y Modelo
+                  </h3>
+                  <p class="text-gray-300">
+                    Fundada en 1993 como una pequeña tienda familiar, creció
+                    hasta convertirse en una cadena con 15 establecimientos.
+                    Modelo basado en precios premium por productos de alta
+                    calidad ecológica.
+                  </p>
+                  <p class="text-gray-500 text-sm mt-2">
+                    30 años en el mercado, enfoque en productos locales y
+                    sostenibles
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card p-8">
+              <div class="shine"></div>
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-red-400 to-pink-600 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">⚡</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-alt">
+                  El Gran Desafío
+                </h2>
+              </div>
+
+              <div
+                class="bg-gradient-to-r from-red-500/20 via-pink-500/20 to-purple-500/20 rounded-2xl p-8 mb-6"
+              >
+                <h3 class="text-2xl font-bold text-white mb-4">
+                  ⚠️ Problema Principal
+                </h3>
+                <p class="text-lg text-gray-200 leading-relaxed mb-4">
+                  Falta de engagement con millennials urbanos, quienes valoran
+                  la sostenibilidad pero prefieren opciones de compra más
+                  convenientes y digitales.
+                </p>
+                <div class="bg-black/30 rounded-lg p-4">
+                  <p class="text-yellow-300 font-medium">
+                    💡 Los jóvenes buscan sostenibilidad pero con conveniencia
+                    digital
+                  </p>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-semibold text-orange-300 mb-4">
+                🎯 Ejemplos de Desafíos Comunes:
+              </h3>
+              <div class="space-y-3">
+                <div
+                  class="flex items-start space-x-3 p-3 rounded-lg bg-blue-500/10 border-l-4 border-blue-400"
+                >
+                  <span class="text-blue-400 text-xl mt-1">👥</span>
+                  <div>
+                    <p class="text-white font-medium">
+                      Engagement con nuevas generaciones
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                      "Millennials valoran la sostenibilidad pero no eligen
+                      VerdeMarket"
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex items-start space-x-3 p-3 rounded-lg bg-purple-500/10 border-l-4 border-purple-400"
+                >
+                  <span class="text-purple-400 text-xl mt-1">📱</span>
+                  <div>
+                    <p class="text-white font-medium">
+                      Falta de presencia digital
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                      "No hay opciones de compra online o app móvil"
+                    </p>
+                  </div>
+                </div>
+                <div
+                  class="flex items-start space-x-3 p-3 rounded-lg bg-green-500/10 border-l-4 border-green-400"
+                >
+                  <span class="text-green-400 text-xl mt-1">⚙️</span>
+                  <div>
+                    <p class="text-white font-medium">
+                      Experiencia de compra anticuada
+                    </p>
+                    <p class="text-gray-400 text-sm">
+                      "Los procesos de compra no se adaptan a necesidades
+                      modernas"
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide3">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Fase de Empatía</h1>
+          <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+              <div class="glass-card p-6 text-center">
+                <div class="shine"></div>
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 flex items-center justify-center"
+                >
+                  <span class="text-3xl">🎯</span>
+                </div>
+                <h2 class="text-2xl font-bold text-blue-300 mb-3">Objetivo</h2>
+                <p class="text-gray-300">
+                  Comprender necesidades, motivaciones y frustraciones de
+                  millennials urbanos respecto a compras sostenibles
+                </p>
+              </div>
+
+              <div class="glass-card p-6 text-center">
+                <div class="shine"></div>
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center"
+                >
+                  <span class="text-3xl">👥</span>
+                </div>
+                <h2 class="text-2xl font-bold text-purple-300 mb-3">
+                  Usuario Objetivo
+                </h2>
+                <p class="text-gray-300">
+                  Millennials urbanos (25-35 años) que valoran la sostenibilidad
+                  pero priorizan la conveniencia
+                </p>
+              </div>
+
+              <div class="glass-card p-6 text-center">
+                <div class="shine"></div>
+                <div
+                  class="w-16 h-16 mx-auto mb-4 rounded-full bg-gradient-to-r from-green-400 to-teal-400 flex items-center justify-center"
+                >
+                  <span class="text-3xl">🔍</span>
+                </div>
+                <h2 class="text-2xl font-bold text-green-300 mb-3">
+                  Técnicas de Investigación
+                </h2>
+                <ul class="text-gray-300 space-y-1 text-sm">
+                  <li>• Entrevistas en profundidad (12 participantes)</li>
+                  <li>• Shadowing en puntos de venta</li>
+                  <li>• Inmersión en experiencia de compra</li>
+                  <li>• Benchmarking de apps de grocery</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+              <div class="glass-card p-8">
+                <div class="shine"></div>
+                <div class="flex items-center mb-6">
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-500 flex items-center justify-center mr-4"
+                  >
+                    <span class="text-2xl">❓</span>
+                  </div>
+                  <h2 class="text-3xl font-bold gradient-text-alt">
+                    Preguntas Clave
+                  </h2>
+                </div>
+
+                <p class="text-gray-400 mb-6">
+                  5-7 preguntas abiertas para entrevistas profundas:
+                </p>
+                <div class="space-y-4">
+                  <div
+                    class="insight-card bg-gradient-to-r from-blue-500/10 to-purple-500/10"
+                  >
+                    <p class="text-white font-medium">
+                      ¿Cómo describes tu rutina típica de compras?
+                    </p>
+                    <p class="text-gray-400 text-sm mt-1">
+                      Explora hábitos y comportamientos actuales
+                    </p>
+                  </div>
+                  <div
+                    class="insight-card bg-gradient-to-r from-purple-500/10 to-pink-500/10"
+                  >
+                    <p class="text-white font-medium">
+                      ¿Qué es lo más frustrante al comprar productos
+                      sostenibles?
+                    </p>
+                    <p class="text-gray-400 text-sm mt-1">
+                      Identifica dolor points principales
+                    </p>
+                  </div>
+                  <div
+                    class="insight-card bg-gradient-to-r from-pink-500/10 to-red-500/10"
+                  >
+                    <p class="text-white font-medium">
+                      ¿Cómo te hace sentir cuando encuentras opciones realmente
+                      ecológicas?
+                    </p>
+                    <p class="text-gray-400 text-sm mt-1">
+                      Explora el aspecto emocional
+                    </p>
+                  </div>
+                  <div
+                    class="insight-card bg-gradient-to-r from-green-500/10 to-teal-500/10"
+                  >
+                    <p class="text-white font-medium">
+                      ¿Qué apps o métodos usas para hacer compras?
+                    </p>
+                    <p class="text-gray-400 text-sm mt-1">
+                      Comprende el comportamiento digital
+                    </p>
+                  </div>
+                  <div
+                    class="insight-card bg-gradient-to-r from-teal-500/10 to-blue-500/10"
+                  >
+                    <p class="text-white font-medium">
+                      ¿Cómo sería tu experiencia ideal de compra sostenible?
+                    </p>
+                    <p class="text-gray-400 text-sm mt-1">
+                      Descubre aspiraciones y deseos
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card p-8">
+                <div class="shine"></div>
+                <div class="flex items-center mb-6">
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-r from-emerald-400 to-blue-500 flex items-center justify-center mr-4"
+                  >
+                    <span class="text-2xl">💎</span>
+                  </div>
+                  <h2 class="text-3xl font-bold gradient-text-blue">
+                    Hallazgos Clave
+                  </h2>
+                </div>
+
+                <div class="space-y-6">
+                  <div
+                    class="bg-gradient-to-r from-red-500/20 to-pink-500/20 rounded-2xl p-6"
+                  >
+                    <div class="flex items-center mb-4">
+                      <span class="text-2xl mr-3">😤</span>
+                      <h3 class="text-xl font-bold text-red-300">
+                        3 Frustraciones/Dolores
+                      </h3>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                      Cosas que odian, les roban tiempo o energía:
+                    </p>
+                    <div class="space-y-2">
+                      <div class="bg-red-500/30 rounded-lg p-3">
+                        <p class="text-red-100 text-sm">
+                          • Precios elevados sin comprensión clara del valor
+                          agregado
+                        </p>
+                      </div>
+                      <div class="bg-red-500/30 rounded-lg p-3">
+                        <p class="text-red-100 text-sm">
+                          • Falta de transparencia sobre el origen real de
+                          productos
+                        </p>
+                      </div>
+                      <div class="bg-red-500/30 rounded-lg p-3">
+                        <p class="text-red-100 text-sm">
+                          • Experiencia de compra inconveniente (horarios
+                          limitados, ubicaciones poco accesibles)
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-2xl p-6"
+                  >
+                    <div class="flex items-center mb-4">
+                      <span class="text-2xl mr-3">✨</span>
+                      <h3 class="text-xl font-bold text-green-300">
+                        1 Insight Positivo
+                      </h3>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                      Algo que valoran o les da alegría:
+                    </p>
+                    <div class="bg-green-500/30 rounded-lg p-4">
+                      <p class="text-green-100">
+                        Valoran enormemente cuando las marcas demuestran
+                        autenticidad y compromiso real con la sostenibilidad, no
+                        solo como estrategia de marketing.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div
+                    class="bg-gradient-to-r from-purple-500/20 to-indigo-500/20 rounded-2xl p-6"
+                  >
+                    <div class="flex items-center mb-4">
+                      <span class="text-2xl mr-3">🧠</span>
+                      <h3 class="text-xl font-bold text-purple-300">
+                        1 Meta-Insight
+                      </h3>
+                    </div>
+                    <p class="text-gray-300 text-sm mb-4">
+                      Necesidad emocional profunda no expresada:
+                    </p>
+                    <div class="bg-purple-500/30 rounded-lg p-4">
+                      <p class="text-purple-100">
+                        No buscan solo comprar productos, quieren sentirse parte
+                        de una comunidad que comparte sus valores y contribuir
+                        visiblemente a un impacto positivo mediante sus
+                        decisiones de compra.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide4">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Fase de Definición</h1>
+          <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12">
+              <div class="glass-card p-8">
+                <div class="shine"></div>
+                <div class="flex items-center mb-6">
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-r from-blue-400 to-cyan-400 flex items-center justify-center mr-4"
+                  >
+                    <span class="text-2xl">👤</span>
+                  </div>
+                  <h2 class="text-3xl font-bold gradient-text-blue">Persona</h2>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 rounded-2xl p-8 relative overflow-hidden"
+                >
+                  <div
+                    class="w-20 h-20 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-3xl mb-6 mx-auto"
+                  >
+                    👩‍💼
+                  </div>
+
+                  <div class="space-y-6">
+                    <div class="text-center mb-6">
+                      <h3 class="text-2xl font-bold text-white mb-2">
+                        Laura Martínez
+                      </h3>
+                      <p class="text-blue-300 font-semibold">
+                        29 años • Arquitecta
+                      </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-4">
+                      <div class="bg-green-500/20 rounded-lg p-4">
+                        <h4 class="font-semibold text-green-300 mb-2">
+                          ✅ Motivaciones
+                        </h4>
+                        <p class="text-gray-300 text-sm">
+                          Reducir huella ambiental, apoyar productores locales,
+                          alimentación saludable, comunidad con valores afines
+                        </p>
+                      </div>
+
+                      <div class="bg-red-500/20 rounded-lg p-4">
+                        <h4 class="font-semibold text-red-300 mb-2">
+                          😫 Frustraciones
+                        </h4>
+                        <p class="text-gray-300 text-sm">
+                          Falta de transparencia en claims ecológicos, precios
+                          elevados sin justificación clara, horarios
+                          incompatibles, falta de opciones digitales
+                        </p>
+                      </div>
+                    </div>
+
+                    <div
+                      class="bg-yellow-500/20 rounded-xl p-6 border-l-4 border-yellow-400"
+                    >
+                      <h4 class="font-semibold text-yellow-300 mb-3">
+                        💬 Cita que la define
+                      </h4>
+                      <blockquote class="text-gray-200">
+                        "Quiero que mis compras reflejen mis valores, pero
+                        necesito que sea conveniente y transparente, sin precios
+                        inflados sin razón."
+                      </blockquote>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="glass-card p-8 flex flex-col justify-center">
+                <div class="shine"></div>
+                <div class="flex items-center mb-6">
+                  <div
+                    class="w-12 h-12 rounded-full bg-gradient-to-r from-red-400 to-pink-600 flex items-center justify-center mr-4"
+                  >
+                    <span class="text-2xl">💥</span>
+                  </div>
+                  <h2 class="text-3xl font-bold gradient-text-alt">
+                    Statement del Problema
+                  </h2>
+                </div>
+
+                <div
+                  class="bg-red-500/20 rounded-2xl p-8 text-center border border-dashed border-red-400"
+                >
+                  <p
+                    class="text-lg text-white font-semibold leading-relaxed mb-4"
+                  >
+                    "¿Cómo podríamos nosotros
+                    <span class="text-yellow-300">
+                      crear una experiencia de compra transparente y digital
+                    </span>
+                    para que el usuario
+                    <span class="text-blue-300"> Laura Martínez </span>
+                    pueda
+                    <span class="text-green-300">
+                      acceder fácilmente a productos realmente sostenibles
+                    </span>
+                    y así lograr
+                    <span class="text-purple-300">
+                      alinear sus decisiones de compra con sus valores sin
+                      sacrificar practicidad </span
+                    >?"
+                  </p>
+                  <p class="text-gray-400 text-sm italic">
+                    Esta fórmula convierte un problema en una oportunidad de
+                    innovación.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide5">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Fase de Ideación</h1>
+          <div class="max-w-7xl mx-auto text-center">
+            <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+              Es el momento de generar ideas sin juzgar. **Cantidad sobre
+              calidad**. Piensa en la pregunta del problema y... ¡brainstorming!
+            </p>
+
+            <div class="glass-morphism p-8 mb-12">
+              <div class="flex items-center justify-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-red-400 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">🧠</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-alt">
+                  Técnicas de Ideación
+                </h2>
+              </div>
+              <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-6">
+                  <h3 class="text-xl font-bold text-yellow-300 mb-2">
+                    Crazy 8s
+                  </h3>
+                  <p class="text-gray-400 text-sm">8 ideas en 8 minutos</p>
+                </div>
+                <div class="glass-card p-6">
+                  <h3 class="text-xl font-bold text-pink-300 mb-2">SCAMPER</h3>
+                  <p class="text-gray-400 text-sm">
+                    Sustituir, Combinar, Adaptar, Modificar...
+                  </p>
+                </div>
+                <div class="glass-card p-6">
+                  <h3 class="text-xl font-bold text-blue-300 mb-2">
+                    Mapas Mentales
+                  </h3>
+                  <p class="text-gray-400 text-sm">
+                    Conecta conceptos libremente
+                  </p>
+                </div>
+                <div class="glass-card p-6">
+                  <h3 class="text-xl font-bold text-green-300 mb-2">
+                    Analogías
+                  </h3>
+                  <p class="text-gray-400 text-sm">
+                    ¿Quién resolvió un problema similar?
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="glass-card p-8">
+              <div class="flex items-center justify-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-400 to-indigo-400 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">💡</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-blue">
+                  Nuestras Soluciones Ideadas
+                </h2>
+              </div>
+              <div class="grid gap-6">
+                <div class="insight-card border-l-4 border-blue-400">
+                  <h3 class="text-xl font-bold text-blue-300">
+                    Idea #1: App de Compra con Impacto Visible
+                  </h3>
+                  <p class="text-gray-300 mt-2">
+                    Plataforma que muestra el impacto ambiental positivo de cada
+                    compra en tiempo real, con sistema de recompensas por
+                    elecciones sostenibles.
+                  </p>
+                </div>
+                <div class="insight-card border-l-4 border-purple-400">
+                  <h3 class="text-xl font-bold text-purple-300">
+                    Idea #2: QR de Transparencia
+                  </h3>
+                  <p class="text-gray-300 mt-2">
+                    Códigos QR en productos que muestran el recorrido completo
+                    desde el origen hasta la tienda, con certificaciones e
+                    historias de productores.
+                  </p>
+                </div>
+                <div class="insight-card border-l-4 border-pink-400">
+                  <h3 class="text-xl font-bold text-pink-300">
+                    Idea #3: Membership de Sostenibilidad
+                  </h3>
+                  <p class="text-gray-300 mt-2">
+                    Suscripción que ofrece precios especiales, delivery gratuito
+                    y contenido exclusivo sobre sostenibilidad y vida
+                    eco-friendly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide6">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Fase de Prototipado</h1>
+          <div class="max-w-7xl mx-auto">
+            <div class="glass-card p-8 mb-8">
+              <div class="shine"></div>
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-purple-400 to-pink-600 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">🔧</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-alt">
+                  Prototipos Seleccionados
+                </h2>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div
+                  class="bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-blue-300 mb-4">
+                    App de Impacto Visible
+                  </h3>
+                  <p class="text-gray-300 mb-4">
+                    <strong>Tipo:</strong> Maqueta digital interactiva en Figma
+                  </p>
+                  <p class="text-gray-300 mb-4">
+                    <strong>Descripción:</strong> Prototipo navegable que simula
+                    la experiencia completa de la app, incluyendo escaneo de
+                    productos, seguimiento de impacto y sistema de recompensas.
+                  </p>
+                  <p class="text-gray-300">
+                    <strong>Aspecto a validar:</strong> Claridad de la
+                    información de impacto, facilidad de navegación y
+                    deseabilidad de las funcionalidades.
+                  </p>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-green-500/10 to-teal-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-green-300 mb-4">
+                    QR de Transparencia
+                  </h3>
+                  <p class="text-gray-300 mb-4">
+                    <strong>Tipo:</strong> Prototipo físico con role-playing
+                  </p>
+                  <p class="text-gray-300 mb-4">
+                    <strong>Descripción:</strong> Etiquetas con QR codes en
+                    productos reales que muestran origen, recorrido,
+                    certificaciones e impacto ambiental comparado.
+                  </p>
+                  <p class="text-gray-300">
+                    <strong>Aspecto a validar:</strong> Utilidad percibida de la
+                    información, confianza generada e influencia en la decisión
+                    de compra.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide7">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Fase de Testeo</h1>
+          <div class="max-w-7xl mx-auto">
+            <div class="glass-card p-8 mb-8">
+              <div class="shine"></div>
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-yellow-400 to-orange-600 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">🧪</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-alt">
+                  Plan de Testeo
+                </h2>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div
+                  class="bg-gradient-to-br from-blue-500/10 to-cyan-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-blue-300 mb-4">
+                    Método de Testeo
+                  </h3>
+                  <p class="text-gray-300 mb-4">
+                    <strong>Enfoque:</strong> Tests de usabilidad presenciales
+                    con prototipos, seguidos de grupos focales para feedback
+                    profundo.
+                  </p>
+                  <p class="text-gray-300 mb-2">
+                    <strong>Tareas para usuarios:</strong>
+                  </p>
+                  <ul class="text-gray-300 list-disc list-inside space-y-1">
+                    <li>
+                      Encontrar información sobre el impacto ambiental de un
+                      producto
+                    </li>
+                    <li>Completar una compra simple usando la app</li>
+                    <li>Compartir tu impacto mensual en redes sociales</li>
+                  </ul>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-purple-500/10 to-pink-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-purple-300 mb-4">
+                    Métricas y Feedback
+                  </h3>
+                  <p class="text-gray-300 mb-2">
+                    <strong>Métricas cualitativas:</strong>
+                  </p>
+                  <ul
+                    class="text-gray-300 list-disc list-inside space-y-1 mb-4"
+                  >
+                    <li>Comprensión del concepto de "impacto visible"</li>
+                    <li>Emociones evocadas por la experiencia</li>
+                    <li>Confusión en los flujos de navegación</li>
+                    <li>Credibilidad de la información proporcionada</li>
+                  </ul>
+                  <p class="text-gray-300">
+                    <strong>Iteraciones:</strong> Basar mejoras en feedback
+                    específico sobre claridad y usabilidad.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" id="slide8">
+        <div class="container mx-auto px-6">
+          <h1 class="section-title gradient-text">Implementación</h1>
+          <div class="max-w-7xl mx-auto">
+            <div class="glass-card p-8 mb-8">
+              <div class="shine"></div>
+              <div class="flex items-center mb-6">
+                <div
+                  class="w-12 h-12 rounded-full bg-gradient-to-r from-green-400 to-teal-600 flex items-center justify-center mr-4"
+                >
+                  <span class="text-2xl">🚀</span>
+                </div>
+                <h2 class="text-3xl font-bold gradient-text-blue">
+                  MVP y Métricas de Éxito
+                </h2>
+              </div>
+
+              <div class="grid md:grid-cols-2 gap-8">
+                <div
+                  class="bg-gradient-to-br from-green-500/10 to-emerald-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-green-300 mb-4">
+                    Producto Mínimo Viable (MVP)
+                  </h3>
+                  <p class="text-gray-300 mb-4">
+                    App móvil con funcionalidades esenciales:
+                  </p>
+                  <ul class="text-gray-300 list-disc list-inside space-y-2">
+                    <li>
+                      Escaneo de QR para ver trazabilidad de productos
+                      seleccionados
+                    </li>
+                    <li>Calculadora de impacto ambiental básica</li>
+                    <li>Sistema de recompensas por compras sostenibles</li>
+                    <li>Compra online con delivery para radio de 10km</li>
+                    <li>Sección comunitaria con eventos y talleres</li>
+                  </ul>
+                </div>
+
+                <div
+                  class="bg-gradient-to-br from-blue-500/10 to-indigo-500/10 rounded-2xl p-6"
+                >
+                  <h3 class="text-xl font-bold text-blue-300 mb-4">
+                    Métricas de Éxito (KPIs)
+                  </h3>
+                  <div class="space-y-4">
+                    <div>
+                      <h4 class="font-semibold text-green-300">
+                        Tasa de engagement millennials
+                      </h4>
+                      <p class="text-gray-300 text-sm">
+                        Aumento del 35% en compras recurrentes de millennials en
+                        6 meses
+                      </p>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-purple-300">
+                        Valor percibido
+                      </h4>
+                      <p class="text-gray-300 text-sm">
+                        Incremento del 25% en disposición a pagar premium por
+                        productos con impacto verificado
+                      </p>
+                    </div>
+                    <div>
+                      <h4 class="font-semibold text-cyan-300">
+                        Impacto business
+                      </h4>
+                      <p class="text-gray-300 text-sm">
+                        20% de aumento en ventas online y 15% en tráfico a
+                        tiendas físicas en el primer año
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-center mt-12">
+              <button id="restartBtn" class="btn-primary text-xl px-12 py-4">
+                <i class="fas fa-redo-alt mr-2"></i> Reiniciar Presentación
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="progress-bar" id="progressBar"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const slides = document.querySelectorAll(".slide");
+        const prevBtn = document.getElementById("prevBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const startBtn = document.getElementById("startBtn");
+        const restartBtn = document.getElementById("restartBtn");
+        const slideIndicator = document.getElementById("slideIndicator");
+        const progressBar = document.getElementById("progressBar");
+        const dots = document.querySelectorAll(".dot");
+        let currentSlideIndex = 0;
+        const totalSlides = slides.length;
+
+        // Inicializar GSAP con ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Configurar animaciones para cada slide
+        slides.forEach((slide, index) => {
+          gsap.fromTo(
+            slide,
+            { opacity: 0, x: 100 },
+            {
+              opacity: 1,
+              x: 0,
+              duration: 0.8,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: slide,
+                start: "top center",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+
+        function updateUI() {
+          // Actualizar slides
+          slides.forEach((slide, index) => {
+            if (index === currentSlideIndex) {
+              slide.classList.add("active");
+            } else {
+              slide.classList.remove("active");
+            }
+          });
+
+          // Actualizar indicador
+          slideIndicator.textContent = `${
+            currentSlideIndex + 1
+          } / ${totalSlides}`;
+
+          // Actualizar botones de navegación
+          prevBtn.style.display = currentSlideIndex === 0 ? "none" : "flex";
+
+          if (currentSlideIndex === totalSlides - 1) {
+            nextBtn.innerHTML = `Finalizar <i class="fas fa-check ml-2"></i>`;
+          } else {
+            nextBtn.innerHTML = `Siguiente <i class="fas fa-arrow-right ml-2"></i>`;
+          }
+
+          // Actualizar barra de progreso
+          const progress = ((currentSlideIndex + 1) / totalSlides) * 100;
+          progressBar.style.width = `${progress}%`;
+
+          // Actualizar dots de navegación
+          dots.forEach((dot, index) => {
+            if (index === currentSlideIndex) {
+              dot.classList.add("active");
+            } else {
+              dot.classList.remove("active");
+            }
+          });
+
+          // Scroll suave al slide actual
+          slides[currentSlideIndex].scrollIntoView({ behavior: "smooth" });
+        }
+
+        function nextSlide() {
+          if (currentSlideIndex < totalSlides - 1) {
+            currentSlideIndex++;
+            updateUI();
+          } else {
+            // Acción de finalización
+            alert(
+              "¡Felicidades, has completado el journey de Design Thinking!"
+            );
+          }
+        }
+
+        function prevSlide() {
+          if (currentSlideIndex > 0) {
+            currentSlideIndex--;
+            updateUI();
+          }
+        }
+
+        function goToSlide(index) {
+          if (index >= 0 && index < totalSlides) {
+            currentSlideIndex = index;
+            updateUI();
+          }
+        }
+
+        // Event listeners para botones
+        nextBtn.addEventListener("click", nextSlide);
+        prevBtn.addEventListener("click", prevSlide);
+        startBtn.addEventListener("click", () => goToSlide(1));
+        restartBtn.addEventListener("click", () => goToSlide(0));
+
+        // Event listeners para dots de navegación
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => goToSlide(index));
+        });
+
+        // Navegación con teclado
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowRight") {
+            nextSlide();
+          } else if (e.key === "ArrowLeft") {
+            prevSlide();
+          } else if (e.key >= 1 && e.key <= 8) {
+            goToSlide(parseInt(e.key) - 1);
+          }
+        });
+
+        // Inicializar la UI
+        updateUI();
+      });
+    </script>
+  </body>
+</html>
